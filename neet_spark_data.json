@@ -1,0 +1,162 @@
+[
+  {
+    "name": "nandini",
+    "physics": 180,
+    "chemistry": 190,
+    "biology": 196,
+    "total": 566,
+    "percentage": 78.61,
+    "rank": 1,
+    "timestamp": "2025-12-11T15:39:20.485956"
+  },
+  {
+    "name": "Aarav Patel",
+    "physics": 180,
+    "chemistry": 175,
+    "biology": 178,
+    "total": 533,
+    "percentage": 74.03,
+    "rank": 2,
+    "timestamp": "2025-12-11T14:53:50.960454"
+  },
+  {
+    "name": "Arjun Reddy",
+    "physics": 175,
+    "chemistry": 170,
+    "biology": 180,
+    "total": 525,
+    "percentage": 72.92,
+    "rank": 3,
+    "timestamp": "2025-12-11T14:53:50.964913"
+  },
+  {
+    "name": "Meera Desai",
+    "physics": 172,
+    "chemistry": 178,
+    "biology": 174,
+    "total": 524,
+    "percentage": 72.78,
+    "rank": 4,
+    "timestamp": "2025-12-11T14:53:50.970411"
+  },
+  {
+    "name": "Ishaan Nair",
+    "physics": 176,
+    "chemistry": 176,
+    "biology": 172,
+    "total": 524,
+    "percentage": 72.78,
+    "rank": 5,
+    "timestamp": "2025-12-11T14:53:50.977689"
+  },
+  {
+    "name": "Saanvi Rao",
+    "physics": 171,
+    "chemistry": 179,
+    "biology": 173,
+    "total": 523,
+    "percentage": 72.64,
+    "rank": 6,
+    "timestamp": "2025-12-11T14:53:50.980137"
+  },
+  {
+    "name": "Advik Menon",
+    "physics": 177,
+    "chemistry": 171,
+    "biology": 175,
+    "total": 523,
+    "percentage": 72.64,
+    "rank": 7,
+    "timestamp": "2025-12-11T14:53:50.982288"
+  },
+  {
+    "name": "Zara Khan",
+    "physics": 170,
+    "chemistry": 180,
+    "biology": 172,
+    "total": 522,
+    "percentage": 72.5,
+    "rank": 8,
+    "timestamp": "2025-12-11T14:53:50.962995"
+  },
+  {
+    "name": "Anaya Iyer",
+    "physics": 178,
+    "chemistry": 174,
+    "biology": 170,
+    "total": 522,
+    "percentage": 72.5,
+    "rank": 9,
+    "timestamp": "2025-12-11T14:53:50.974292"
+  },
+  {
+    "name": "Aanya Bose",
+    "physics": 179,
+    "chemistry": 169,
+    "biology": 174,
+    "total": 522,
+    "percentage": 72.5,
+    "rank": 10,
+    "timestamp": "2025-12-11T14:53:50.989514"
+  },
+  {
+    "name": "Rohan Gupta",
+    "physics": 180,
+    "chemistry": 165,
+    "biology": 175,
+    "total": 520,
+    "percentage": 72.22,
+    "rank": 11,
+    "timestamp": "2025-12-11T14:53:50.968617"
+  },
+  {
+    "name": "Dev Malhotra",
+    "physics": 174,
+    "chemistry": 168,
+    "biology": 178,
+    "total": 520,
+    "percentage": 72.22,
+    "rank": 12,
+    "timestamp": "2025-12-11T14:53:50.976123"
+  },
+  {
+    "name": "Diya Pillai",
+    "physics": 169,
+    "chemistry": 173,
+    "biology": 177,
+    "total": 519,
+    "percentage": 72.08,
+    "rank": 13,
+    "timestamp": "2025-12-11T14:53:50.984628"
+  },
+  {
+    "name": "Vihaan Chatterjee",
+    "physics": 173,
+    "chemistry": 177,
+    "biology": 169,
+    "total": 519,
+    "percentage": 72.08,
+    "rank": 14,
+    "timestamp": "2025-12-11T14:53:50.987111"
+  },
+  {
+    "name": "Kabir Singh",
+    "physics": 168,
+    "chemistry": 172,
+    "biology": 176,
+    "total": 516,
+    "percentage": 71.67,
+    "rank": 15,
+    "timestamp": "2025-12-11T14:53:50.972436"
+  },
+  {
+    "name": "Priya Sharma",
+    "physics": 165,
+    "chemistry": 175,
+    "biology": 170,
+    "total": 510,
+    "percentage": 70.83,
+    "rank": 16,
+    "timestamp": "2025-12-11T14:53:50.966732"
+  }
+]

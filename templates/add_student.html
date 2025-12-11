@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Add Student - NEET Marks Analyzer{% endblock %}
+
+{% block content %}
+<div class="header text-center">
+    <h1><i class="fas fa-user-plus"></i> Add New Student</h1>
+    <p class="lead">Enter NEET aspirant details and marks</p>
+</div>
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5><i class="fas fa-user-graduate"></i> Student Information</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required placeholder="Enter student's full name">
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="physics" class="form-label">Physics Marks</label>
+                                <input type="number" class="form-control" id="physics" name="physics" min="0" max="200" required placeholder="0-200">
+                                <div class="form-text">Maximum: 200 marks</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="chemistry" class="form-label">Chemistry Marks</label>
+                                <input type="number" class="form-control" id="chemistry" name="chemistry" min="0" max="200" required placeholder="0-200">
+                                <div class="form-text">Maximum: 200 marks</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label for="biology" class="form-label">Biology Marks</label>
+                                <input type="number" class="form-control" id="biology" name="biology" min="0" max="200" required placeholder="0-200">
+                                <div class="form-text">Maximum: 200 marks</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <h6><i class="fas fa-info-circle"></i> NEET Exam Information</h6>
+                        <ul>
+                            <li>Total maximum marks: 720 (200 each for Physics, Chemistry, and Biology)</li>
+                            <li>Marking scheme: +4 for correct answer, -1 for incorrect answer</li>
+                            <li>Exam duration: 3 hours</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('index') }}" class="btn btn-secondary me-md-2">
+                            <i class="fas fa-arrow-left"></i> Back to Dashboard
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> Save Student
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5><i class="fas fa-lightbulb"></i> Tips for Accurate Data Entry</h5>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li>Ensure student names are entered exactly as they appear on official documents</li>
+                    <li>Verify marks before submission as they cannot be edited later (only deleted)</li>
+                    <li>Use the search function to check if a student already exists in the system</li>
+                    <li>Marks should be whole numbers between 0 and 200 for each subject</li>
+                    <li>The system automatically calculates total marks and percentage</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

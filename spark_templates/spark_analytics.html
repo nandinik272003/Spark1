@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics - NEET Spark Analyzer{% endblock %}
+
+{% block content %}
+<div class="header text-center">
+    <h1><i class="fas fa-chart-bar"></i> Spark Analytics Dashboard</h1>
+    <p class="lead">Advanced data visualization and analytics using Spark processing</p>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <h2><i class="fas fa-analytics"></i> Data Insights</h2>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+    </div>
+</div>
+
+{% if stats.total_students > 0 %}
+<!-- Statistics Summary -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-dark text-white">
+                <h5><i class="fas fa-calculator"></i> Statistical Summary (Spark Aggregations)</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <div class="border rounded p-3">
+                            <h6>Total Students</h6>
+                            <h3 class="text-primary">{{ stats.total_students }}</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="border rounded p-3">
+                            <h6>Class Average</h6>
+                            <h3 class="text-success">{{ stats.total.avg }}</h3>
+                            <small class="text-muted">out of 720</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="border rounded p-3">
+                            <h6>Highest Score</h6>
+                            <h3 class="text-warning">{{ stats.total.max }}</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="border rounded p-3">
+                            <h6>Lowest Score</h6>
+                            <h3 class="text-danger">{{ stats.total.min }}</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Performance Distribution Chart -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5><i class="fas fa-chart-line"></i> Performance Distribution (Spark Visualization)</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="performanceChart" height="100"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Subject-wise Comparison -->
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5><i class="fas fa-balance-scale"></i> Subject-wise Comparison (Spark Grouping)</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <div class="border rounded p-3">
+                            <i class="fas fa-flask fa-2x text-primary mb-2"></i>
+                            <h6>Physics</h6>
+                            <p class="card-text">
+                                <strong>Avg:</strong> {{ stats.physics.avg }}<br>
+                                <strong>Max:</strong> {{ stats.physics.max }}<br>
+                                <strong>Min:</strong> {{ stats.physics.min }}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="border rounded p-3">
+                            <i class="fas fa-vial fa-2x text-success mb-2"></i>
+                            <h6>Chemistry</h6>
+                            <p class="card-text">
+                                <strong>Avg:</strong> {{ stats.chemistry.avg }}<br>
+                                <strong>Max:</strong> {{ stats.chemistry.max }}<br>
+                                <strong>Min:</strong> {{ stats.chemistry.min }}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="border rounded p-3">
+                            <i class="fas fa-dna fa-2x text-danger mb-2"></i>
+                            <h6>Biology</h6>
+                            <p class="card-text">
+                                <strong>Avg:</strong> {{ stats.biology.avg }}<br>
+                                <strong>Max:</strong> {{ stats.biology.max }}<br>
+                                <strong>Min:</strong> {{ stats.biology.min }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Top Performers Table -->
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5><i class="fas fa-trophy"></i> Top Performers (Spark takeOrdered)</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Rank</th>
+                                <th>Name</th>
+                                <th>Physics</th>
+                                <th>Chemistry</th>
+                                <th>Biology</th>
+                                <th>Total</th>
+                                <th>Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for student in top_students %}
+                            <tr>
+                                <td>
+                                    {% if student.rank == 1 %}
+                                        <span class="badge bg-gold"><i class="fas fa-crown"></i> {{ student.rank }}</span>
+                                    {% elif student.rank == 2 %}
+                                        <span class="badge bg-silver"><i class="fas fa-medal"></i> {{ student.rank }}</span>
+                                    {% elif student.rank == 3 %}
+                                        <span class="badge bg-bronze"><i class="fas fa-medal"></i> {{ student.rank }}</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">{{ student.rank }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ student.name }}</td>
+                                <td>{{ student.physics }}</td>
+                                <td>{{ student.chemistry }}</td>
+                                <td>{{ student.biology }}</td>
+                                <td><strong>{{ student.total }}</strong></td>
+                                <td>
+                                    <span class="badge bg-{% if student.percentage >= 75 %}success{% elif student.percentage >= 60 %}warning{% else %}danger{% endif %}">
+                                        {{ student.percentage }}%
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<!-- No Data Message -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-database fa-5x mb-3 text-muted"></i>
+                <h3>No Analytics Data Available</h3>
+                <p class="card-text">Add student data to generate analytics.</p>
+                <a href="{{ url_for('add_student') }}" class="btn btn-primary btn-lg">
+                    <i class="fas fa-user-plus"></i> Add Students
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<style>
+    .bg-gold { background-color: #FFD700 !important; color: black !important; }
+    .bg-silver { background-color: #C0C0C0 !important; color: black !important; }
+    .bg-bronze { background-color: #CD7F32 !important; color: white !important; }
+</style>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Performance chart
+    document.addEventListener('DOMContentLoaded', function() {
+        var ctx = document.getElementById('performanceChart').getContext('2d');
+        
+        // Parse the data from JSON strings
+        var names = JSON.parse('{{ names|tojson }}');
+        var percentages = JSON.parse('{{ percentages|tojson }}');
+        
+        var chart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: names,
+                datasets: [{
+                    label: 'Percentage Scores',
+                    data: percentages,
+                    backgroundColor: 'rgba(255, 65, 108, 0.7)',
+                    borderColor: 'rgba(255, 65, 108, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100
+                    }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

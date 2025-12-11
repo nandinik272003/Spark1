@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}Search Student - NEET Spark Analyzer{% endblock %}
+
+{% block content %}
+<div class="header text-center">
+    <h1><i class="fas fa-search"></i> Search Student</h1>
+    <p class="lead">Find detailed performance analysis using Spark filtering</p>
+</div>
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5><i class="fas fa-search-location"></i> Search by Name (Spark Filter)</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Student Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required placeholder="Enter student's full name">
+                        <div class="form-text">Enter the exact name of the student you're looking for</div>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search"></i> Search Student (Spark Action)
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if student %}
+<div class="row mt-4">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                <h5><i class="fas fa-user-graduate"></i> {{ student.name }} - Spark Performance Report</h5>
+                <span class="badge bg-light text-dark">Rank #{{ student.rank }}</span>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <div class="border rounded p-3">
+                            <h6>Physics</h6>
+                            <h3 class="text-primary">{{ student.physics }}</h3>
+                            <small class="text-muted">out of 200</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="border rounded p-3">
+                            <h6>Chemistry</h6>
+                            <h3 class="text-success">{{ student.chemistry }}</h3>
+                            <small class="text-muted">out of 200</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="border rounded p-3">
+                            <h6>Biology</h6>
+                            <h3 class="text-danger">{{ student.biology }}</h3>
+                            <small class="text-muted">out of 200</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="border rounded p-3">
+                            <h6>Total</h6>
+                            <h3 class="text-warning">{{ student.total }}</h3>
+                            <small class="text-muted">out of 720</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="border rounded p-3 text-center">
+                            <h6>Percentage</h6>
+                            <h2 class="{% if student.percentage >= 75 %}text-success{% elif student.percentage >= 60 %}text-warning{% else %}text-danger{% endif %}">
+                                {{ student.percentage }}%
+                            </h2>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="border rounded p-3 text-center">
+                            <h6>Performance Level</h6>
+                            <h2>
+                                {% if student.percentage >= 85 %}
+                                    <span class="badge bg-success">Outstanding</span>
+                                {% elif student.percentage >= 75 %}
+                                    <span class="badge bg-info">Excellent</span>
+                                {% elif student.percentage >= 60 %}
+                                    <span class="badge bg-warning">Good</span>
+                                {% elif student.percentage >= 50 %}
+                                    <span class="badge bg-secondary">Average</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Needs Improvement</span>
+                                {% endif %}
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4 text-center">
+                    <a href="{{ url_for('delete_student', name=student.name) }}" 
+                       class="btn btn-danger"
+                       onclick="return confirm('Are you sure you want to delete {{ student.name }}?')">
+                        <i class="fas fa-trash-alt"></i> Delete Student Record
+                    </a>
+                    <a href="{{ url_for('index') }}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="row mt-4">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5><i class="fas fa-question-circle"></i> Spark Search Operations</h5>
+            </div>
+            <div class="card-body">
+                <ul>
+                    <li>Uses Spark-like filter operations to find matching records</li>
+                    <li>Performs efficient lookups across distributed datasets</li>
+                    <li>Returns complete performance profile with ranking</li>
+                    <li>Supports exact name matching for precision</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
